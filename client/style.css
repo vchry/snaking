@@ -1,0 +1,79 @@
+/* RESET */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= MENU PAGE ================= */
+.menu-page {
+  background: #111;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+
+.menu {
+  margin-top: 100px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ================= GAME PAGE ================= */
+.game-page {
+  overflow: hidden;
+  background: #111;
+}
+
+/* FULLSCREEN CANVAS */
+canvas {
+  display: block;
+}
+
+/* HUD */
+.hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: white;
+  font-family: Arial;
+  z-index: 10;
+}
+
+#leaderboard {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 220px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 12px;
+  padding: 12px;
+  color: white;
+  font-family: Arial, sans-serif;
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+#leaderboard h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  text-align: center;
+}
+
+#leaderboard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#leaderboard li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}

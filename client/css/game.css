@@ -1,0 +1,183 @@
+/* ================= GAME PAGE ================= */
+.game-page {
+  overflow: hidden;
+  background: #050505; /* Slightly darker for better contrast */
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* FULLSCREEN CANVAS */
+canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+/* HUD (Score & Player Info) */
+.hud {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  color: white;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#playerName {
+  font-size: 18px;
+  font-weight: bold;
+  color: #00ffcc;
+  text-shadow: 0 0 5px rgba(0, 255, 204, 0.3);
+}
+
+/* ============================= */
+/* 🎯 LEADERBOARD CONTAINER */
+/* ============================= */
+#leaderboard {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 240px;
+  padding: 14px;
+
+  background: rgba(20, 20, 25, 0.55);
+  backdrop-filter: blur(14px);
+
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: #eaeaea;
+  font-family: "Inter", sans-serif;
+
+  z-index: 999;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+  transition: all 0.3s ease;
+}
+
+/* ============================= */
+/* 🏆 TITLE */
+/* ============================= */
+#leaderboard h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  text-align: center;
+
+  color: rgba(255, 255, 255, 0.7);
+
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ============================= */
+/* 📜 LIST */
+/* ============================= */
+#leaderboard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================= */
+/* 🧍 ROW */
+/* ============================= */
+#leaderboard li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 6px 8px;
+  font-size: 13px;
+
+  border-radius: 8px;
+
+  transition: all 0.2s ease;
+}
+
+/* ✨ subtle hover */
+#leaderboard li:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(-2px);
+}
+
+/* 🥇 TOP 3 (very subtle) */
+#leaderboard li:nth-child(1) {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+#leaderboard li:nth-child(2),
+#leaderboard li:nth-child(3) {
+  color: rgba(255,255,255,0.85);
+}
+
+/* ============================= */
+/* 📛 NAME */
+/* ============================= */
+#leaderboard li span:first-child {
+  flex: 1;
+  text-align: left;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  margin-right: 10px;
+}
+
+/* ============================= */
+/* 🔢 SCORE */
+/* ============================= */
+#leaderboard li span:last-child {
+  text-align: right;
+  font-family: "Courier New", monospace;
+  font-weight: 500;
+
+  color: rgba(255,255,255,0.75);
+}
+
+/* ============================= */
+/* 🧵 SCROLLBAR */
+/* ============================= */
+#leaderboardList {
+  max-height: 400px;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+
+#leaderboardList::-webkit-scrollbar {
+  width: 5px;
+}
+
+#leaderboardList::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+}
+
+/* ============================= */
+/* ✨ ENTRY ANIMATION */
+/* ============================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#leaderboard {
+  animation: fadeIn 0.4s ease;
+}
