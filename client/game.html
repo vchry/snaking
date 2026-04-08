@@ -16,7 +16,21 @@
       <ul id="leaderboardList"></ul>
     </div>
 
+    <canvas id="minimap"></canvas>
+
     <canvas id="gameCanvas"></canvas>
+
+    <div id="gameOverScreen" class="game-over hidden">
+      <div class="game-over-box">
+        <h1>Game Over</h1>
+        <p id="finalScore">Score: 0</p>
+
+        <div class="buttons">
+          <button onclick="playAgain()">Play Again</button>
+          <button onclick="goHome()">Home</button>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="js/main.js"></script>
   </body>

@@ -1,90 +1,134 @@
-/* RESET */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+/* Import a bold gaming font */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&display=swap');
 
-    body.menu-page {
-      height: 100vh;
-      background: radial-gradient(circle at center, #1a1a1a, #0a0a0a);
-      color: white;
-      font-family: Arial, sans-serif;
+/* RESET & BASE STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  overflow: hidden; /* Prevents scrollbars during animations */
+}
 
-    /* MENU CONTAINER */
-    .menu {
-      text-align: center;
-      padding: 40px 50px;
+/* MAIN PAGE CONTAINER */
+.menu-page {
+  background-image: url("../src/image/home_background1.jpg");
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  width: 100vw;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-      background: rgba(20, 20, 25, 0.6);
-      backdrop-filter: blur(15px);
+/* MENU CONTENT BOX */
+.menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+  /* Optional: adds a slight dark tint to help text stand out against busy backgrounds */
+  background: rgba(0, 0, 0, 0.35); 
+  border-radius: 30px;
+  backdrop-filter: blur(2px);
+}
 
-      border-radius: 16px;
-      box-shadow: 0 0 40px rgba(0, 255, 100, 0.1);
-    }
+/* TITLE - "SNAKING" */
+h1 {
+  font-size: clamp(80px, 15vw, 160px); /* Adjusts size based on screen width */
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-style: italic;
+  line-height: 0.9;
+  
+  /* Layered shadows for depth and a neon green glow */
+  text-shadow: 
+    0px 4px 0px #008D5A,
+    0px 10px 20px rgba(0, 255, 136, 0.3),
+    0px 15px 0px rgba(0, 0, 0, 0.2);
+}
 
-    /* TITLE */
-    h1 {
-      font-size: 150px;
-      margin-bottom: 20px;
-      color: #00ff88;
-      text-shadow: 0 0 15px rgba(0,255,150,0.5);
-    }
+/* USERNAME BOX AREA */
+.username-box {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-    /* USERNAME BOX */
-    .username-box {
-      margin-bottom: 20px;
-    }
+#usernameInput {
+  width: 300px;
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 15, 20, 0.9);
+  color: #00ff88; /* Text color matches theme */
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
 
-    #usernameInput {
-      width: 220px;
-      padding: 10px;
+#usernameInput:focus {
+  border-color: #00ff88;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.2), inset 0 2px 10px rgba(0, 0, 0, 0.5);
+  transform: scale(1.02);
+}
 
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.1);
+#usernameInput::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
 
-      background: rgba(30,30,35,0.8);
-      color: white;
-      text-align: center;
-      font-size: 15px;
+/* PLAY BUTTON */
+button {
+  padding: 18px 60px;
+  font-size: 24px;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #00ff88 0%, #00cc66 100%);
+  color: #012F22;
+  font-weight: 900;
+  cursor: pointer;
+  position: relative;
+  
+  /* 3D Button look */
+  box-shadow: 0 8px 0 #008D5A, 0 15px 25px rgba(0, 255, 136, 0.4);
+  transition: all 0.1s ease;
+}
 
-      outline: none;
-      transition: 0.3s;
-    }
+button:hover {
+  background: linear-gradient(180deg, #05ff91 0%, #00e673 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 #008D5A, 0 20px 30px rgba(0, 255, 136, 0.5);
+}
 
-    #usernameInput:focus {
-      border-color: #00ff88;
-      box-shadow: 0 0 10px rgba(0,255,150,0.4);
-    }
+button:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #008D5A;
+}
 
-    /* BUTTON */
-    button {
-      padding: 12px 30px;
-      font-size: 18px;
-      border: none;
-      border-radius: 10px;
-
-      background: linear-gradient(45deg, #00ff88, #00cc66);
-      color: black;
-      font-weight: bold;
-
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 20px rgba(0,255,150,0.5);
-    }
-
-    /* SUBTEXT */
-    .hint {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #aaa;
-    }
+/* HINT/SUBTEXT */
+.hint {
+  margin-top: 20px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}

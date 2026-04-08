@@ -6,15 +6,18 @@ export let snake = {
   y: world.centerY,
   angle: 0,
   targetAngle: 0,
-  turnSpeed: 0.05,
-  baseSpeed: 2.8,
-  boostSpeed: 5.5,
+
+  turnSpeed: 0.08,
+  baseSpeed: 3.5,
+  boostSpeed: 6.5,
   currentSpeed: 2.8,
+
   isBoosting: false,
   body: [],
-  maxLength: 150,
-  baseRadius: 16,
-  radius: 16, // Body and Head use this value
+  maxLength: 250, // Higher starting length prevents the "water drop" look
+
+  baseRadius: 18,
+  radius: 18,
   boostFrameCounter: 0,
-  skin: generateSkin()
+  skin: generateSkin(),
 };
