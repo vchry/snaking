@@ -1,5 +1,5 @@
 /* Import the same font for consistency */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&display=swap");
 
 /* ================= GAME PAGE ================= */
 * {
@@ -14,7 +14,7 @@
   width: 100vw;
   height: 100vh;
   position: relative;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 canvas {
@@ -61,7 +61,7 @@ canvas {
   letter-spacing: 2px;
   text-align: center;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   margin-bottom: 10px;
 }
 
@@ -89,7 +89,7 @@ canvas {
   /* Border & Glow */
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  
+
   z-index: 10;
 }
 
@@ -120,7 +120,7 @@ canvas {
   border: 2px solid rgba(0, 255, 136, 0.2);
   text-align: center;
   color: white;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
 }
 
 .game-over-box h1 {
@@ -130,7 +130,9 @@ canvas {
   font-style: italic;
   margin-bottom: 5px;
   color: #ffffff;
-  text-shadow: 0 5px 0 #008D5A, 0 10px 20px rgba(0, 255, 136, 0.3);
+  text-shadow:
+    0 5px 0 #008d5a,
+    0 10px 20px rgba(0, 255, 136, 0.3);
 }
 
 .game-over-box p {
@@ -152,7 +154,7 @@ canvas {
   width: 100%;
   padding: 16px;
   font-size: 18px;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   text-transform: uppercase;
   letter-spacing: 2px;
   font-weight: 900;
@@ -165,15 +167,17 @@ canvas {
 /* Play Again Button (Primary) */
 button:first-child {
   background: #00ff88;
-  color: #012F22;
-  box-shadow: 0 6px 0 #008D5A, 0 10px 20px rgba(0, 255, 136, 0.2);
+  color: #012f22;
+  box-shadow:
+    0 6px 0 #008d5a,
+    0 10px 20px rgba(0, 255, 136, 0.2);
 }
 
 /* Home Button (Secondary) */
 button:last-child {
   background: #1a1a1a;
   color: #ffffff;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 6px 0 #000000;
 }
 
@@ -193,6 +197,88 @@ button:last-child {
 
 /* ANIMATIONS */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ================= MOBILE CONTROLS ================= */
+
+#mobileControls {
+  position: fixed;
+  bottom: 100px;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  display: none;
+  z-index: 999;
+}
+
+/* JOYSTICK BASE */
+#joystick {
+  position: absolute;
+  left: 120px;
+  bottom: 20px;
+
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(5px);
+
+  pointer-events: all;
+  touch-action: none;
+}
+
+/* JOYSTICK STICK */
+#stick {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+
+  background: linear-gradient(180deg, #00ff88, #00cc66);
+  box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+
+  transition: transform 0.05s linear;
+}
+
+/* BOOST BUTTON */
+#boostBtn {
+  position: absolute;
+  right: 120px;
+  bottom: 20px;
+
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+
+  font-size: 28px;
+  border: none;
+
+  background: radial-gradient(circle, #00ff88, #00994d);
+  color: #012f22;
+
+  box-shadow: 0 6px 20px rgba(0, 255, 136, 0.5);
+
+  pointer-events: all;
+}
+
+/* PRESS EFFECT */
+#boostBtn:active {
+  transform: scale(0.9);
+}
+
+/* ================= SHOW ONLY ON MOBILE ================= */
+@media (pointer: coarse) {
+  #mobileControls {
+    display: block;
+  }
 }
