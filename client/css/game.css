@@ -282,3 +282,55 @@ button:last-child {
     display: block;
   }
 }
+
+@media (max-width: 768px) {
+  .game-over-box h1 {
+    font-size: 50px;
+  }
+
+  /* ================= MOBILE CONTROLS ================= */
+
+  #mobileControls {
+    position: fixed;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    /* display: none; */
+    z-index: 999;
+  }
+
+  /* JOYSTICK BASE */
+  #joystick {
+    position: absolute;
+    left: 70px;
+    bottom: 20px;
+
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(5px);
+
+    pointer-events: all;
+    touch-action: none;
+  }
+
+  /* BOOST BUTTON */
+  #boostBtn {
+    right: 70px;
+    bottom: 45px;
+
+    width: 70px;
+    height: 70px;
+  }
+
+  /* LEADERBOARD */
+  #leaderboard {
+    
+  }
+  #minimap {
+    display: none;
+  }
+}

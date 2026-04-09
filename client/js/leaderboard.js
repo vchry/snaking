@@ -2,17 +2,22 @@ export function updateLeaderboard(playerName, snake, bots) {
   const list = document.getElementById("leaderboardList");
   if (!list) return;
 
-  // 1. Gather all players (you + bots)
-  let players = [{ 
-    name: playerName, 
-    score: Math.floor(snake.maxLength) 
-  }];
+  // 📱 Detect mobile
+  const isMobile = window.innerWidth <= 768;
 
-  bots.forEach(b => {
+  // 1. Gather all players (you + bots)
+  let players = [
+    {
+      name: playerName,
+      score: Math.floor(snake.maxLength),
+    },
+  ];
+
+  bots.forEach((b) => {
     if (b.alive) {
-      players.push({ 
-        name: b.name, 
-        score: Math.floor(b.maxLength) 
+      players.push({
+        name: b.name,
+        score: Math.floor(b.maxLength),
       });
     }
   });
@@ -20,58 +25,98 @@ export function updateLeaderboard(playerName, snake, bots) {
   // 2. Sort by score (Highest first)
   players.sort((a, b) => b.score - a.score);
 
-  // 3. Find your specific rank
-  const playerRankIndex = players.findIndex(p => p.name === playerName);
-  
-  // 4. Clear the current UI
+  // 3. Find your rank
+  const playerRankIndex = players.findIndex((p) => p.name === playerName);
+
+  // 4. Clear UI
   list.innerHTML = "";
 
-  // 5. Draw the Top 10
+  // ===============================
+  // 📱 MOBILE VIEW (Top 3 + YOU)
+  // ===============================
+  if (isMobile) {
+    const top3 = players.slice(0, 3);
+
+    // Render Top 3
+    top3.forEach((p, i) => {
+      const li = createLeaderboardItem(p, i, playerName);
+      list.appendChild(li);
+    });
+
+    // If player NOT in top 3 → show sticky rank
+    if (playerRankIndex >= 3) {
+      // Divider
+      const divider = document.createElement("li");
+      divider.innerHTML = `<span style="width:100%; text-align:center; opacity:0.5;">•••</span>`;
+      divider.style.border = "none";
+      list.appendChild(divider);
+
+      // Player row
+      const p = players[playerRankIndex];
+      const li = createLeaderboardItem(p, playerRankIndex, playerName);
+
+      li.style.backgroundColor = "rgba(0, 255, 204, 0.15)";
+      li.style.marginTop = "2px";
+
+      list.appendChild(li);
+    }
+
+    return; // 🔥 stop here for mobile
+  }
+
+  // ===============================
+  // 🖥 DESKTOP VIEW (Top 10)
+  // ===============================
   const top10 = players.slice(0, 10);
+
   top10.forEach((p, i) => {
     const li = createLeaderboardItem(p, i, playerName);
     list.appendChild(li);
   });
 
-  // 6. STICKY RANK LOGIC: 
-  // If your rank is 10 or higher (meaning you aren't in the Top 10)
+  // Sticky player if not in top 10
   if (playerRankIndex >= 10) {
-    // Add a small visual divider
     const divider = document.createElement("li");
-    divider.innerHTML = `<span style="width:100%; text-align:center; opacity: 0.5;">•••</span>`;
+    divider.innerHTML = `<span style="width:100%; text-align:center; opacity:0.5;">•••</span>`;
     divider.style.border = "none";
     list.appendChild(divider);
 
-    // Add your rank at the very bottom
     const p = players[playerRankIndex];
     const li = createLeaderboardItem(p, playerRankIndex, playerName);
-    
-    // Add extra styling to make it look "sticky" or highlighted
+
     li.style.backgroundColor = "rgba(0, 255, 204, 0.15)";
     li.style.marginTop = "2px";
+
     list.appendChild(li);
   }
 }
 
 /**
- * Generates the List Item HTML
+ * Creates leaderboard row
  */
 function createLeaderboardItem(p, index, localPlayerName) {
   const li = document.createElement("li");
-  
-  // Alignment styling to match your screenshot
+
   li.style.display = "flex";
   li.style.justifyContent = "space-between";
   li.style.padding = "4px 8px";
 
   const isLocalPlayer = p.name === localPlayerName;
-  const rankPrefix = (index === 0) ? "👑 " : `${index + 1}. `;
+
+  // 👑 Rank logic
+  let rankPrefix;
+  if (index === 0) {
+    rankPrefix = "👑 ";
+  } else {
+    rankPrefix = `${index + 1}. `;
+  }
 
   li.innerHTML = `
     <span>${rankPrefix}${p.name}</span>
     <span>${p.score}</span>
   `;
 
+  // Highlight YOU
   if (isLocalPlayer) {
     li.style.color = "#00ffcc";
     li.style.fontWeight = "bold";

@@ -1,17 +1,24 @@
 <!doctype html>
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snake.io</title>
     <link rel="stylesheet" href="./css/style.css" />
   </head>
+
   <body class="menu-page">
     <div class="menu">
+      <!-- TOP -->
       <h1>Snaking</h1>
-      <div class="username-box">
-        <input id="usernameInput" type="text" maxlength="15" />
-      </div>
 
-      <button onclick="play()">Play</button>
+      <!-- BOTTOM -->
+      <div class="bottom-ui">
+        <div class="username-box">
+          <input id="usernameInput" type="text" maxlength="15" />
+        </div>
+
+        <button onclick="play()">Play</button>
+      </div>
     </div>
 
     <script type="module" src="js/index.js"></script>
